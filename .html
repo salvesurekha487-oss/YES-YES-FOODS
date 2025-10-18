@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yes Yes Foods — Premium Indian Snacks</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --muted:#6b6b6b;
+  --accent:#c18b3c; --accent-2:#6aa6b8; --border:#ece7e2;
+  --btn-bg:#f6e7c9; --btn-hover:#e9d3a8; --shadow:0 6px 18px rgba(24,24,24,0.06);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito","Roboto",sans-serif;background:var(--bg);color:#233238;-webkit-font-smoothing:antialiased;}
+header{background:linear-gradient(180deg,#fff9ef,#fbf5eb);padding:28px 16px;text-align:center;border-bottom:1px solid var(--border);}
+header h1{margin:0;font-size:1.8rem;color:#1f2b2e;font-weight:700;}
+header p{margin:6px 0 0;color:var(--muted);}
+.navbar{display:flex;justify-content:center;gap:12px;margin-top:14px;}
+.navbar a{color:#1f2b2e;text-decoration:none;padding:6px 10px;border-radius:999px;font-weight:700;font-size:0.95rem;transition:0.25s;}
+.navbar a:hover{background:var(--btn-bg);}
+#search-container{display:flex;justify-content:center;margin:20px 0;}
+#searchBar{width:320px;max-width:88%;padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:#233238;font-size:1rem;outline:none;box-shadow: var(--shadow);transition:all .3s;}
+#searchBar:focus{box-shadow:0 8px 20px rgba(35,50,56,0.1);}
+.snack-grid{padding:18px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+.snack-item{background:var(--card);border-radius:var(--radius);padding:12px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .25s,box-shadow .25s;cursor:pointer;position:relative;}
+.snack-item:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(35,50,56,0.06);}
+.snack-item img{width:100%;height:130px;object-fit:cover;border-radius:10px;display:block;margin-bottom:10px;background:#f3f1ee;}
+.snack-item h3{margin:6px 0 2px;font-size:1rem;color:#233238;}
+.snack-item mark{background:#ffe39f;color:#233238;border-radius:4px;}
+.price-info{font-size:.95rem;color:var(--muted);margin-bottom:8px;}
+.quantity-select{display:flex;gap:8px;justify-content:center;margin:8px 0;}
+.quantity-select button{background:var(--btn-bg);border:1px solid var(--border);padding:6px 8px;border-radius:8px;font-weight:700;font-size:.9rem;color:#233238;cursor:pointer;transition:.25s;}
+.quantity-select button:hover{background:var(--btn-hover);}
+.add-btn{margin-top:8px;background:linear-gradient(180deg,var(--accent),#d39a54);color:white;border:none;padding:8px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.95rem;transition:transform .25s;}
+.add-btn:hover{transform:translateY(-2px);opacity:.95;}
+#cart{max-width:820px;margin:28px auto;background:var(--card);border-radius:14px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--border);}
+#cart h2{margin:0 0 12px;color:#233238;}
+#cart ul{list-style:none;padding:0;margin:0;}
+#cart li{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid var(--border);}
+.cart-item-left{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.remove-btn{background:#fff2f0;color:#b33b2d;border:1px solid #f4d7d6;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;transition:.25s;}
+.remove-btn:hover{opacity:.95;}
+.cart-qty{display:flex;gap:4px;align-items:center;}
+.cart-qty button{padding:4px 8px;font-weight:700;border-radius:6px;border:1px solid var(--border);background:var(--btn-bg);cursor:pointer;transition:.2s;}
+.cart-qty span{min-width:24px;display:inline-block;text-align:center;}
+#total{margin-top:12px;font-weight:800;color:#1f2b2e;}
+#cart-controls{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;}
+.contact-msg{font-size:1.25rem;font-weight:800;color:var(--accent);margin-top:14px;}
+.contact-sub{color:var(--muted);margin-bottom:10px;}
+form{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+input[type="text"],input[type="email"],input[type="tel"],textarea{padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#233238;outline:none;transition:.25s;}
+textarea{resize:vertical;}
+input:focus,textarea:focus{box-shadow:0 6px 14px rgba(35,50,56,0.08);}
+form button[type="submit"]{padding:10px 12px;border-radius:10px;background:var(--accent-2);color:white;border:none;font-weight:700;cursor:pointer;transition:.25s;}
+form button[type="submit"]:hover{opacity:.95;transform:translateY(-2px);}
+footer{text-align:center;padding:18px 10px;color:var(--muted);font-size:0.95rem;border-top:1px solid var(--border);margin-top:28px;}
+@media(max-width:600px){header h1{font-size:1.4rem}.contact-msg{font-size:1.05rem}#searchBar{width:86%}}
+@media(max-width:480px){.add-btn{padding:10px 18px;font-size:1.05rem}.quantity-select button{padding:8px 12px;font-size:1rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Yes Yes Foods</h1>
+  <p>Delicious Indian snacks — premium & simple</p>
+  <nav class="navbar">
+    <a href="#">Home</a>
+    <a href="#snack-list">Snacks</a>
+    <a href="#cart">Cart</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div id="search-container">
+  <input id="searchBar" placeholder="Search snacks by name..." />
+</div>
+
+<div class="snack-grid" id="snack-list" aria-live="polite"></div>
+
+<section id="cart">
+  <h2>Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <div id="cart-controls">
+    <button id="clear-cart">Clear Cart</button>
+  </div>
+  <p id="total">Total: ₹0</p>
+
+  <p class="contact-msg">📞 Contact us after placing your order: +91 99695 35369</p>
+  <p class="contact-sub">Please contact this number if you need any help with your order.</p>
+
+  <form id="order-form">
+    <input id="name" type="text" placeholder="Full name" required />
+    <input id="email" type="email" placeholder="Gmail ID" required />
+    <input id="phone" type="tel" placeholder="Phone number" required />
+
+    <!-- Structured Address -->
+    <input id="room" type="text" placeholder="Room / Flat / House No" required />
+    <input id="floor" type="text" placeholder="Floor / Block (optional)" />
+    <input id="building" type="text" placeholder="Building / Complex Name" required />
+    <input id="area" type="text" placeholder="Area / Locality" required />
+    <input id="city" type="text" placeholder="City / Pincode" required />
+
+    <button type="submit">Place Order</button>
+  </form>
+</section>
+
+<footer>© 2025 Yes Yes Foods — Made with care</footer>
+
+<canvas id="confetti" style="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+
+<script>
+const placeholderSVG = `data:image/svg+xml;utf8,`+
+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'>
+<rect width='100%' height='100%' fill='#f3f1ee'/>
+<text x='50%' y='50%' font-family='Arial, sans-serif' font-size='20' fill='#b8b2a8' dominant-baseline='middle' text-anchor='middle'>Image unavailable</text>
+</svg>`);
+
+const snacks=[
+{name:"Bhakarwadi",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/1/16/Bhakarwadi_snack.jpg"},
+{name:"Bikaneri Bhujiya",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/8/83/Bhujia.jpg"},
+{name:"Crunchy Chakli",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/b/bf/Chakli_Murukku.jpg"},
+{name:"Motichoor Ladoo",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/2/28/Motichoor_Ladoo.jpg"},
+{name:"Mini Kachori",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/e/e6/Kachori.jpg"},
+{name:"Masala Sev",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/a/ac/Sev_snack.jpg"},
+{name:"Namkeen Mix",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/7/73/Namkeen_mix_snack.jpg"},
+{name:"Mini Samosa",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/4/47/Samosa.jpg"},
+{name:"Kaju Katli",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/9/9f/Kaju_Katli.jpg"},
+{name:"South Indian Murukku",pricePer100:50,img:"https://upload.wikimedia.org/wikipedia/commons/b/b1/Murukku_snack.jpg"}
+];
+
+let cart=[];
+const snackListEl=document.getElementById('snack-list');
+const cartItemsEl=document.getElementById('cart-items');
+const totalEl=document.getElementById('total');
+const clearCartBtn=document.getElementById('clear-cart');
+
+function fmt(n){ return `₹${n.toFixed(2)}`; }
+
+function createSnackCard(snack){
+  const card=document.createElement('div'); card.className='snack-item';
+  const imgTag=`<img loading="lazy" src="${snack.img}" alt="${snack.name}" onerror="this.onerror=null;this.src='${placeholderSVG}';">`;
+  card.innerHTML=`${imgTag}<h3>${snack.name}</h3><p class="price-info">Price: ${fmt(snack.pricePer100)}/100g</p>
+  <div class="quantity-select" style="display:none">
+    <button data-qty="100">100g</button>
+    <button data-qty="200">200g</button>
+    <button data-qty="250">250g</button>
+  </div>
+  <button class="add-btn">Add to Cart</button>`;
+
+  const qtyDiv = card.querySelector('.quantity-select');
+  const priceInfo = card.querySelector('.price-info');
+  const addBtn = card.querySelector('.add-btn');
+
+  card.addEventListener('click',e=>{
+    if(e.target===addBtn)return;
+    document.querySelectorAll('.quantity-select').forEach(d=>d.style.display='none');
+    qtyDiv.style.display='flex';
+  });
+
+  qtyDiv.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',ev=>{
+      ev.stopPropagation();
+      const q=Number(btn.dataset.qty);
+      const price=snack.pricePer100*(q/100);
+      priceInfo.textContent=`Selected: ${q}g — ${fmt(price)}`;
+      addBtn.dataset.qty=q; addBtn.dataset.price=price;
+    });
+  });
+
+  addBtn.dataset.qty=100;
+  addBtn.dataset.price=snack.pricePer100;
+
+  addBtn.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    addToCart(snack.name,Number(addBtn.dataset.qty),Number(addBtn.dataset.price));
+  });
+
+  snackListEl.appendChild(card);
+}
+
+function showAllSnacks(query=''){
+  snackListEl.innerHTML='';
+  const filtered=snacks.filter(s=>s.name.toLowerCase().includes(query.toLowerCase()));
+  if(filtered.length===0){ snackListEl.innerHTML='<p style="text-align:center;color:#b8b2a8;">No results found</p>'; return; }
+  filtered.forEach(s=>createSnackCard(s));
+}
+
+showAllSnacks();
+document.getElementById('searchBar').addEventListener('input',e=>showAllSnacks(e.target.value.trim()));
+
+// --- Cart ---
+function saveCart(){ localStorage.setItem('cart',JSON.stringify(cart)); }
+function loadCart(){ const saved=localStorage.getItem('cart'); if(saved){ cart=JSON.parse(saved); renderCart(); } }
+function addToCart(name,qty,price){
+  const existing=cart.find(it=>it.name===name && it.qty===qty);
+  if(existing){ existing.price+=price; existing.price=Math.round(existing.price*100)/100; }
+  else cart.push({name,qty,price:Math.round(price*100)/100});
+  renderCart(); saveCart();
+}
+function removeFromCart(i){ cart.splice(i,1); renderCart(); saveCart(); }
+function adjustQty(i,delta){
+  const it=cart[i]; if(!it)return;
+  const newQty=it.qty+delta; if(newQty<=0){ removeFromCart(i); return; }
+  const unit=it.price/(it.qty/100); it.qty=newQty; it.price=Math.round(unit*(newQty/100)*100)/100;
+  renderCart(); saveCart();
+}
+function renderCart(){
+  cartItemsEl.innerHTML=''; let sum=0;
+  cart.forEach((it,i)=>{
+    sum+=it.price;
+    const li=document.createElement('li');
+    li.innerHTML=`<div class="cart-item-left"><span>${it.name} — ${fmt(it.price)}</span>
+      <div class="cart-qty">
+        <button aria-label="Decrease">-</button>
+        <span>${it.qty}g</span>
+        <button aria-label="Increase">+</button>
+      </div></div>
+      <button class="remove-btn" aria-label="Remove item">Remove</button>`;
+    li.querySelectorAll('.cart-qty button')[0].addEventListener('click',()=>adjustQty(i,-100));
+    li.querySelectorAll('.cart-qty button')[1].addEventListener('click',()=>adjustQty(i,100));
+    li.querySelector('.remove-btn').addEventListener('click',()=>removeFromCart(i));
+    cartItemsEl.appendChild(li);
+  });
+  totalEl.textContent=`Total: ${fmt(Math.round(sum*100)/100)}`;
+}
+
+clearCartBtn.addEventListener('click',()=>{ cart=[]; renderCart(); saveCart(); });
+loadCart();
+
+// --- Order Form ---
+document.getElementById('order-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(cart.length===0){ alert('Please add at least one snack to cart.'); return; }
+
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const room=document.getElementById('room').value.trim();
+  const floor=document.getElementById('floor').value.trim();
+  const building=document.getElementById('building').value.trim();
+  const area=document.getElementById('area').value.trim();
+  const city=document.getElementById('city').value.trim();
+
+  if(!name||!email||!phone||!room||!building||!area||!city){
+    alert('Please fill all required contact fields.'); return;
+  }
+
+  const address=`Room: ${room}, Floor: ${floor||'N/A'}, Building: ${building}, Area: ${area}, City/Pincode: ${city}`;
+  const itemsText=cart.map(c=>`${c.name} x ${c.qty}g — ${fmt(c.price)}`).join('\n');
+  const totalVal=fmt(cart.reduce((a,b)=>a+b.price,0));
+
+  alert(`Thank you, ${name}!\n\nOrder details:\n${itemsText}\n\nTotal: ${totalVal}\n\nDelivery Address:\n${address}\n\nWe will contact you at ${email} or ${phone}.\nPlease call +91 99695 35369 after placing your order.`);
+
+  cart=[]; renderCart(); saveCart(); e.target.reset(); startConfetti();
+});
+
+// --- Confetti ---
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');
+let W=canvas.width=window.innerWidth,H=canvas.height=window.innerHeight;
+window.addEventListener('resize',()=>{ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; });
+let confettiParticles=[];
+function createConfettiParticles(){ confettiParticles=[]; const colors=['#fde8d2','#e8f6f9','#f7f0f6','#eaf7e6','#fff3e6']; for(let i=0;i<60;i++){ confettiParticles.push({x:Math.random()*W,y:-Math.random()*H,r:Math.random()*6+3,color:colors[Math.floor(Math.random()*colors.length)],speed:Math.random()*1.6+0.8,drift:(Math.random()-0.5)*0.7});} }
+function drawConfetti(){ ctx.clearRect(0,0,W,H); confettiParticles.forEach(p=>{ ctx.beginPath(); ctx.fillStyle=p.color; ctx.ellipse(p.x,p.y,p.r,p.r*0.7,0,0,Math.PI*2); ctx.fill(); p.x+=p.drift; p.y+=p.speed; if(p.y>H+10){ p.y=-10; p.x=Math.random()*W; }});}
+let confettiTimer=null;
+function startConfetti(){ createConfettiParticles(); confettiTimer=setInterval(drawConfetti,30); setTimeout(()=>{ if(confettiTimer){ clearInterval(confettiTimer); ctx.clearRect(0,0,W,H); confettiParticles=[]; confettiTimer=null; } },2500);}
+</script>
+</body>
+</html>
